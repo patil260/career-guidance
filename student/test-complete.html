@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<link rel="stylesheet" href="../css/styles.css">
+<title>Test Result</title>
+<body>
+  <main class="container">
+    <h2>Test Result</h2>
+    <div id="result"></div>
+    <p><a href="dashboard.html">Back to Dashboard</a></p>
+  </main>
+  <script src="../js/firebase-config.js"></script>
+  <script>
+    // demo: show score passed by query string ?score=XX
+    const params = new URLSearchParams(location.search);
+    document.getElementById('result').innerText = 'Score: ' + (params.get('score') || '0');
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* GENERAL */
+body {
+  font-family: "Poppins", sans-serif;
+  background: #0b1120;
+  color: #e5e9f0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px;
+  min-height: 100vh;
+}
+
+/* MAIN CONTAINER */
+.admin-container {
+  background: #111827;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  max-width: 700px;
+}
+
+/* HEADINGS */
+h1, h2 {
+  text-align: center;
+  color: #60a5fa;
+  margin-bottom: 20px;
+}
+
+/* FORM */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #1f2937;
+  background: #1f2937;
+  color: #f3f4f6;
+  font-size: 15px;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+/* BUTTONS */
+button {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  background: #2563eb;
+  color: #fff;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+/* COLLEGE LIST SECTION */
+#collegeList {
+  margin-top: 20px;
+}
+
+.college-card {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #374151;
+}
+
+.college-card strong {
+  color: #93c5fd;
+}
+
+.college-card button {
+  background: #dc2626;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.college-card button:hover {
+  background: #b91c1c;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .admin-container {
+    width: 90%;
+    padding: 20px;
+  }
+}

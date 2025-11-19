@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <!-- ✅ Access Protection -->
+  <script>
+    // Redirect to admin-login.html if admin not logged in
+    if (sessionStorage.getItem("isAdminLoggedIn") !== "true") {
+      window.location.href = "admin-login.html";
+    }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #0d1117;
+      color: #e6edf3;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #161b22;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      color: #58a6ff;
+      margin-bottom: 2rem;
+    }
+
+    .nav-btn {
+      background: #21262d;
+      color: #e6edf3;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: background 0.3s;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: #238636;
+      color: white;
+    }
+
+    .logout-btn {
+      background: #da3633;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: auto;
+      font-weight: bold;
+    }
+
+    .logout-btn:hover {
+      background: #b32624;
+    }
+
+    /* Main area */
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: #161b22;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      padding: 2rem;
+      width: 80%;
+      max-width: 800px;
+      transition: transform 0.3s ease;
+    }
+
+    .card h2 {
+      text-align: center;
+      color: #58a6ff;
+      margin-bottom: 1.5rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 6px;
+      background-color: #21262d;
+      color: #e6edf3;
+    }
+
+    button {
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #005fcc;
+    }
+
+    .college-list {
+      max-height: 500px;
+      overflow-y: auto;
+      margin-top: 1rem;
+    }
+
+    .college-card {
+      background-color: #21262d;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-left: 4px solid #58a6ff;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .college-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .college-card h3 {
+      color: #58a6ff;
+      margin-bottom: 4px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #161b22;
+      padding: 20px 30px;
+      border-radius: 10px;
+      width: 450px;
+      color: #e6edf3;
+      text-align: left;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+
+    .modal-content h3 {
+      color: #58a6ff;
+      text-align: center;
+    }
+
+    .close-modal {
+      background: #da3633;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .close-modal:hover {
+      background: #b32624;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <button id="addViewBtn" class="nav-btn active">➕ Add College</button>
+    <button id="listViewBtn" class="nav-btn">🏫 View Colleges</button>
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+  </div>
+
+  <div class="main-content">
+    <!-- Add College -->
+    <div id="addCollegeCard" class="card">
+      <h2>Add College</h2>
+      <input type="text" id="collegeName" placeholder="College Name" />
+      <input type="text" id="location" placeholder="Location (India / Abroad)" />
+      <input type="text" id="type" placeholder="Type (Engineering / Management)" />
+      <input type="text" id="ranking" placeholder="Ranking" />
+      <input type="text" id="placement" placeholder="Placement (Excellent / Good / Average)" />
+      <input type="text" id="scholarships" placeholder="Scholarships (Yes / No)" />
+      <input type="text" id="eligibility" placeholder="Eligibility (Exam or CGPA)" />
+      <button id="addCollegeBtn">Add College</button>
+    </div>
+
+    <!-- College List -->
+    <div id="collegeListCard" class="card" style="display:none;">
+      <h2>College List</h2>
+      <div id="collegeList" class="college-list">Loading colleges...</div>
+    </div>
+  </div>
+
+  <!-- Popup Modal -->
+  <div id="collegeModal" class="modal">
+    <div class="modal-content">
+      <h3 id="modalName"></h3>
+      <p><strong>Location:</strong> <span id="modalLocation"></span></p>
+      <p><strong>Type:</strong> <span id="modalType"></span></p>
+      <p><strong>Ranking:</strong> <span id="modalRanking"></span></p>
+      <p><strong>Placement:</strong> <span id="modalPlacement"></span></p>
+      <p><strong>Scholarships:</strong> <span id="modalScholarships"></span></p>
+      <p><strong>Eligibility:</strong> <span id="modalEligibility"></span></p>
+      <button class="close-modal" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <script type="module" src="../js/firebase-config.js"></script>
+  <script type="module" src="../js/admin.js"></script>
+
+  <!-- ✅ Logout Redirect Fix -->
+  <script>
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("isAdminLoggedIn");
+      window.location.href = "../index.html"; // ✅ correct relative path
+    });
+  </script>
+</body>
+</html>

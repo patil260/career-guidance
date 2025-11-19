@@ -1,0 +1,376 @@
+:root {
+  --bg: #0f172a;
+  --card: #0b1220;
+  --accent: #60a5fa;
+  --muted: #94a3b8;
+  --glass: rgba(255, 255, 255, 0.03);
+}
+
+/* ===== Base Reset ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Body ===== */
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #071023 0%, #081126 100%);
+  color: #e6eef8;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* ===== Container ===== */
+.container {
+  width: 100%;
+  max-width: 980px;
+  background: var(--glass);
+  padding: 32px 36px;
+  border-radius: 12px;
+  box-shadow: 0 6px 30px rgba(2, 6, 23, 0.6);
+  margin: 40px auto;
+}
+
+/* ===== Header / Topbar ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(10px);
+}
+
+.topbar a {
+  color: #e6eef8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.topbar button {
+  color: #e6eef8;
+  background: var(--accent);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.topbar button:hover {
+  background: #3b82f6;
+}
+
+/* ===== Headings ===== */
+h1,
+h2 {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+main.container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  background: var(--accent);
+  color: #04263b;
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: #3b82f6;
+}
+
+.btn.small {
+  padding: 6px 8px;
+  font-size: 14px;
+}
+
+.btn.outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+/* ===== Inputs & Selects ===== */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: transparent;
+  color: inherit;
+  margin: 8px 0;
+}
+
+label {
+  display: block;
+  margin-top: 8px;
+}
+
+small {
+  color: var(--muted);
+}
+
+/* ===== Filters Section ===== */
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+#applyFilter {
+  padding: 8px 14px;
+  font-size: 15px;
+}
+
+/* ===== Grid of Colleges ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  padding: 10px 0;
+}
+
+/* ===== College Cards ===== */
+.card {
+  width: 100%;
+  max-width: 300px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 18px;
+  border-radius: 12px;
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.card p {
+  margin: 4px 0;
+  color: var(--muted);
+}
+
+/* ===== Footer ===== */
+footer {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ===== INDEX PAGE HERO SECTION ===== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  text-align: center;
+}
+
+.hero-box {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 70px 80px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  max-width: 640px;
+}
+
+.hero-box h1 {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.hero-box p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-bottom: 35px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.hero-buttons a {
+  background: var(--accent);
+  color: #04263b;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.hero-buttons a:nth-child(2) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6eef8;
+}
+
+.hero-buttons a:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+
+
+/* ===== Homepage Career Guidance Section Fix ===== */
+main.container {
+  padding-top: 80px;   /* pushes the entire card content downward */
+  padding-bottom: 80px; /* adds breathing room at bottom */
+}
+
+main.container h1 {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+main.container p {
+  text-align: center;
+  margin-bottom: 28px; /* adds extra space before the buttons */
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+
+.college-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.college-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.college-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+
+
+
+.test-container {
+  background: #101a2b;
+  padding: 2rem;
+  margin: 2rem auto;
+  border-radius: 12px;
+  width: 80%;
+  max-width: 800px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.questions-area {
+  text-align: left;
+  margin-top: 20px;
+}
+
+.question-block {
+  background: #162542;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+
+
+
+
+
+
+.applications-wrapper {
+  max-width: 700px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.application-card {
+  background: #0c1222;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.application-card h3 {
+  margin-bottom: 10px;
+  color: #4ade80;
+}
+
+
+
+
+
+
+
+.result-box h2 {
+  color: #4caf50;
+  font-size: 1.8rem;
+}
+
+.home-btn {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.home-btn:hover {
+  background-color: #43a047;
+}
+

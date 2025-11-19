@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Details | Career Guidance</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #1d3557;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #333;
+      line-height: 1.6;
+      margin: 8px 0;
+    }
+
+    .apply-btn {
+      display: block;
+      text-align: center;
+      background: #1d3557;
+      color: white;
+      padding: 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    .apply-btn:hover {
+      background: #457b9d;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #1d3557;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <a href="clg-list.html" class="back-btn">← Back to College List</a>
+
+  <div class="container" id="collegeDetails">
+    <h1>Loading details...</h1>
+  </div>
+
+  <script type="module" src="../js/firebase-config.js"></script>
+  <script type="module" src="clg-details.js"></script>
+</body>
+</html>

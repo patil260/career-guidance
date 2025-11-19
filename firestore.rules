@@ -1,0 +1,29 @@
+// Starter Firestore rules - customize for your app and test thoroughly.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /colleges/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /aptitude_tests/{doc} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+    match /test_attempts/{doc} {
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow read: if request.auth != null && (isAdmin() || resource.data.userId == request.auth.uid);
+    }
+    match /logs/{doc} {
+      allow write: if request.auth != null;
+      allow read: if isAdmin();
+    }
+    function isAdmin() {
+      return request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Career Guidance</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #0a0f1c;
+      color: #fff;
+    }
+    .login-box {
+      background: #1a1f2e;
+      padding: 40px;
+      border-radius: 12px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #2a3044;
+      color: #fff;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+    .error {
+      color: #ff4d4d;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Admin Login</h2>
+    <input type="email" id="adminEmail" placeholder="Admin Email">
+    <input type="password" id="adminPassword" placeholder="Password">
+    <button id="adminLoginBtn">Login</button>
+    <p class="error" id="errorMsg"></p>
+  </div>
+
+  <script type="module">
+    const adminLoginBtn = document.getElementById("adminLoginBtn");
+    const errorMsg = document.getElementById("errorMsg");
+
+    // Fixed admin credentials (replace with your secure email & password)
+    const ADMIN_EMAIL = "admin@careerguide.com";
+    const ADMIN_PASSWORD = "admin123";
+
+    adminLoginBtn.addEventListener("click", () => {
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value.trim();
+
+      if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+        sessionStorage.setItem("isAdminLoggedIn", "true");
+        window.location.href = "admin.html";
+      } else {
+        errorMsg.textContent = "Invalid email or password!";
+      }
+    });
+  </script>
+</body>
+</html>

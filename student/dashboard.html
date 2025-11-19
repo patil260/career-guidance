@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | Career Guidance</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1d3557;
+      color: white;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      margin: 0;
+    }
+
+    header button {
+      background: #e63946;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    header button:hover {
+      background: #d62839;
+    }
+
+    main {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #1d3557;
+      margin-bottom: 30px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 25px;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: #1d3557;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #444;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Dashboard</h1>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <main>
+    <h2>Welcome to Career Guidance</h2>
+    <div class="dashboard-grid">
+      <div class="card" onclick="window.location.href='clg-list.html'">
+        <h3>🎓 Explore Colleges</h3>
+        <p>Browse and view details about colleges in India and abroad.</p>
+      </div>
+
+      <div class="card" onclick="window.location.href='my-applications.html'">
+        <h3>📝 My Applications</h3>
+        <p>View and track the colleges you have applied to.</p>
+      </div>
+
+      
+
+      
+    </div>
+  </main>
+
+  <script type="module">
+    import { signOut } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+    import { auth } from "../js/firebase-config.js";
+
+    const logoutBtn = document.getElementById("logoutBtn");
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      alert("Logged out successfully!");
+      window.location.href = "../auth/login.html";
+    });
+  </script>
+</body>
+</html>

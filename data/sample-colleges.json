@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Indian Institute of Example",
+    "country": "India",
+    "minCgpa": 7.5
+  },
+  {
+    "id": 2,
+    "name": "Global College of Demo",
+    "country": "Abroad",
+    "minCgpa": 3.0
+  },
+  {
+    "id": 3,
+    "name": "City Institute",
+    "country": "India",
+    "minCgpa": 6.0
+  }
+]

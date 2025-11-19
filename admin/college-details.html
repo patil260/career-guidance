@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>College Details</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1 id="collegeName">Loading...</h1>
+    <div id="collegeDetails"></div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+    import { firebaseConfig } from "./js/firebase-config.js";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Get college ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const collegeId = params.get("id");
+
+    if (collegeId) {
+      const docRef = doc(db, "colleges", collegeId);
+      const docSnap = await getDoc(docRef);
+
+      if (docSnap.exists()) {
+        const college = docSnap.data();
+        document.getElementById("collegeName").innerText = college.name;
+        document.getElementById("collegeDetails").innerHTML = `
+          <p><strong>Location:</strong> ${college.location}</p>
+          <p><strong>Type:</strong> ${college.type}</p>
+          <p><strong>Ranking:</strong> ${college.ranking}</p>
+          <p><strong>Placement:</strong> ${college.placement}</p>
+          <p><strong>Scholarship:</strong> ${college.scholarship}</p>
+          <p><strong>Eligibility:</strong> ${college.eligibility}</p>
+        `;
+      } else {
+        document.getElementById("collegeName").innerText = "College not found!";
+      }
+    } else {
+      document.getElementById("collegeName").innerText = "No college selected.";
+    }
+  </script>
+</body>
+</html>
