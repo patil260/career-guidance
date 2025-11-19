@@ -9,7 +9,7 @@ import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.4.0/firebase
 
 // ✅ Your web app's Firebase configuration
 export const firebaseConfig = {
-  apiKey: "yourapikey",
+  apiKey: "",
   authDomain: "",
   projectId: "",
   storageBucket: "",
